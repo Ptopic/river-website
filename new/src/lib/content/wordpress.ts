@@ -72,6 +72,7 @@ function assertBlock(value: AcfSection): Block {
     case 'site_nav':
     case 'home_hero':
     case 'promo_banner':
+    case 'promo_popup':
     case 'category_recap':
     case 'info_cards':
     case 'contact_location':

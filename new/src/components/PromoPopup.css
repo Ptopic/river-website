@@ -1,0 +1,94 @@
+.promo-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem;
+}
+
+.promo-popup[hidden] {
+    display: none;
+}
+
+.promo-popup__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.promo-popup__dialog {
+    position: relative;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.promo-popup.is-open .promo-popup__backdrop,
+.promo-popup.is-open .promo-popup__dialog {
+    opacity: 1;
+}
+
+.promo-popup.is-open .promo-popup__dialog {
+    transform: scale(1);
+}
+
+.promo-popup__link {
+    display: block;
+}
+
+.promo-popup__image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(92vw, 52rem);
+    max-height: 88vh;
+}
+
+.promo-popup__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: var(--primary);
+    color: var(--background500);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.promo-popup__close svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+}
+
+.promo-popup__close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* html has overflow-x: hidden, which makes it the scroll container, so lock it too. */
+html:has(> body.promo-popup-open),
+body.promo-popup-open {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-popup__backdrop,
+    .promo-popup__dialog {
+        transition: none;
+    }
+
+    .promo-popup__dialog {
+        transform: none;
+    }
+}

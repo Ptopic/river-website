@@ -302,5 +302,8 @@ function river_blocks_preview_summary($layout, $data)
     if ($layout === 'promo_banner') {
         return 'Promo poster';
     }
+    if ($layout === 'promo_popup') {
+        return 'Promo popup';
+    }
     return $pick(['title', 'heading', 'eyebrow', 'body']);
 }

@@ -41,6 +41,12 @@ export interface PromoBannerBlock {
   href?: string;
 }
 
+export interface PromoPopupBlock {
+  type: 'promo_popup';
+  image?: MediaAsset;
+  href?: string;
+}
+
 export interface CategoryRecapBlock {
   type: 'category_recap';
   heading: string;
@@ -175,6 +181,7 @@ export type Block =
   | SiteNavBlock
   | HomeHeroBlock
   | PromoBannerBlock
+  | PromoPopupBlock
   | CategoryRecapBlock
   | InfoCardsBlock
   | ContactLocationBlock

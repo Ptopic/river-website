@@ -1,0 +1,26 @@
+---
+import type { PromoPopupBlock } from '~/lib/types/blocks';
+
+const { image, href } = Astro.props as PromoPopupBlock;
+const src = image?.src;
+const link = href?.trim();
+---
+{src ? (
+  <div class="promo-popup" data-module="promoPopup" role="dialog" aria-modal="true" aria-label="Ponuda" data-lenis-prevent hidden>
+    <div class="promo-popup__backdrop" data-promo-popup-backdrop></div>
+    <div class="promo-popup__dialog">
+      {link ? (
+        <a class="promo-popup__link" href={link}>
+          <img class="promo-popup__image" src={src} alt={image?.alt || ''} width={image?.width ?? undefined} height={image?.height ?? undefined} decoding="async" />
+        </a>
+      ) : (
+        <img class="promo-popup__image" src={src} alt={image?.alt || ''} width={image?.width ?? undefined} height={image?.height ?? undefined} decoding="async" />
+      )}
+      <button class="promo-popup__close" type="button" aria-label="Zatvori" data-promo-popup-close>
+        <svg viewBox="0 0 512 512" width="32" height="32" aria-hidden="true">
+          <path fill="currentColor" d="M405 136.8 375.2 107 256 226.2 136.8 107 107 136.8 226.2 256 107 375.2 136.8 405 256 285.8 375.2 405 405 375.2 285.8 256 405 136.8z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+) : null}

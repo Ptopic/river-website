@@ -69,7 +69,7 @@ export const pages: Page[] = [
         secondaryCta: { label: 'Call us', href: 'tel:+38521260081' }
       },
       {
-        type: 'promo_banner',
+        type: 'promo_popup',
         image: {
           ...image(
             'promo-10-godina.jpg',
