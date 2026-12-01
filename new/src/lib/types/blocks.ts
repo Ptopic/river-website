@@ -35,6 +35,12 @@ export interface HomeHeroBlock {
   secondaryCta?: Cta;
 }
 
+export interface PromoBannerBlock {
+  type: 'promo_banner';
+  image?: MediaAsset;
+  href?: string;
+}
+
 export interface CategoryRecapBlock {
   type: 'category_recap';
   heading: string;
@@ -168,6 +174,7 @@ export interface MenuGroup {
 export type Block =
   | SiteNavBlock
   | HomeHeroBlock
+  | PromoBannerBlock
   | CategoryRecapBlock
   | InfoCardsBlock
   | ContactLocationBlock

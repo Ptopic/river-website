@@ -1,0 +1,28 @@
+.promo-banner {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 4rem 1.6rem;
+    background: var(--background500);
+}
+
+.promo-banner__inner {
+    width: 100%;
+    max-width: 52rem;
+}
+
+.promo-banner__link {
+    display: block;
+}
+
+.promo-banner__image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 500px) {
+    .promo-banner {
+        padding: 2.4rem 1.6rem;
+    }
+}

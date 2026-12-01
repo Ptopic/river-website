@@ -71,6 +71,7 @@ function assertBlock(value: AcfSection): Block {
   switch (block.type) {
     case 'site_nav':
     case 'home_hero':
+    case 'promo_banner':
     case 'category_recap':
     case 'info_cards':
     case 'contact_location':

@@ -109,6 +109,7 @@ function river_structured_block_fields()
     return [
         'logo' => ['type' => 'media'],
         'icon' => ['type' => 'media'],
+        'image' => ['type' => 'media'],
         'items' => ['type' => 'repeater', 'fields' => [
             'label' => 'string',
             'href' => 'string',

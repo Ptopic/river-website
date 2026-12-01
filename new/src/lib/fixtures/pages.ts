@@ -69,6 +69,17 @@ export const pages: Page[] = [
         secondaryCta: { label: 'Call us', href: 'tel:+38521260081' }
       },
       {
+        type: 'promo_banner',
+        image: {
+          ...image(
+            'promo-10-godina.jpg',
+            '10 godina, 10 jela, 1 River – 10 jela po 10 €: musaka od kiselog kupusa, pastirska pita, fažol gratinirani, svinjski medaljoni, brudet od liganja, sarme, pečenica s kiselim kupusom, polpete, gratinirani njoki s tartufima, juneće tripice. Uz sva jela dnevna juha i desert. Od ponedjeljka do petka od 11 do 18 h.'
+          ),
+          width: 1125,
+          height: 2000
+        }
+      },
+      {
         type: 'category_recap',
         heading: 'Menus',
         items: [

@@ -299,5 +299,8 @@ function river_blocks_preview_summary($layout, $data)
     if ($layout === 'map') {
         return $pick(['title', 'address']);
     }
+    if ($layout === 'promo_banner') {
+        return 'Promo poster';
+    }
     return $pick(['title', 'heading', 'eyebrow', 'body']);
 }

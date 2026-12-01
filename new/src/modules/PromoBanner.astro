@@ -1,0 +1,20 @@
+---
+import type { PromoBannerBlock } from '~/lib/types/blocks';
+
+const { image, href } = Astro.props as PromoBannerBlock;
+const src = image?.src;
+const link = href?.trim();
+---
+{src ? (
+  <section class="promo-banner" data-module="fade" data-module-y="0">
+    <div class="promo-banner__inner" data-fade data-fade-y="40" data-fade-delay="0.2">
+      {link ? (
+        <a class="promo-banner__link" href={link}>
+          <img class="promo-banner__image" src={src} alt={image?.alt || ''} width={image?.width ?? undefined} height={image?.height ?? undefined} loading="lazy" decoding="async" />
+        </a>
+      ) : (
+        <img class="promo-banner__image" src={src} alt={image?.alt || ''} width={image?.width ?? undefined} height={image?.height ?? undefined} loading="lazy" decoding="async" />
+      )}
+    </div>
+  </section>
+) : null}

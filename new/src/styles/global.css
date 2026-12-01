@@ -1,6 +1,7 @@
 @import "../index.css";
 @import "../components/Navbar.css";
 @import "../components/Carousel.css";
+@import "../components/PromoBanner.css";
 @import "../components/Recap.css";
 @import "../components/Info.css";
 @import "../components/ContactSection.css";

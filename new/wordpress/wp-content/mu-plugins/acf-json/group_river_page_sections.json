@@ -139,6 +139,29 @@
             }
           ]
         },
+        "layout_river_promo_banner": {
+          "key": "layout_river_promo_banner",
+          "name": "promo_banner",
+          "label": "Promo banner",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_river_promo_banner_image",
+              "label": "Image",
+              "name": "image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "library": "all"
+            },
+            {
+              "key": "field_river_promo_banner_href",
+              "label": "Link URL",
+              "name": "href",
+              "type": "url"
+            }
+          ]
+        },
         "layout_river_category_recap": {
           "key": "layout_river_category_recap",
           "name": "category_recap",
