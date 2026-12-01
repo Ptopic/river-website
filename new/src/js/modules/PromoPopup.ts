@@ -1,25 +1,8 @@
 import { Module } from '../core/Module';
 
-const STORAGE_KEY = 'river-promo-popup-dismissed';
 const OPEN_DELAY = 400;
 const OPEN_CLASS = 'is-open';
 const BODY_LOCK_CLASS = 'promo-popup-open';
-
-function isDismissed(): boolean {
-  try {
-    return window.sessionStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function rememberDismissed(): void {
-  try {
-    window.sessionStorage.setItem(STORAGE_KEY, '1');
-  } catch {
-    // Storage unavailable (private mode, blocked site data): popup just shows again next load.
-  }
-}
 
 export default class PromoPopup extends Module {
   private openTimer: number | undefined;
@@ -34,8 +17,6 @@ export default class PromoPopup extends Module {
     this.listen(document, 'keydown', (event) => {
       if (this.isOpen && (event as KeyboardEvent).key === 'Escape') this.close();
     });
-
-    if (isDismissed()) return;
 
     this.openTimer = window.setTimeout(() => {
       this.openTimer = undefined;
@@ -57,7 +38,6 @@ export default class PromoPopup extends Module {
   private close(): void {
     if (!this.isOpen) return;
     this.isOpen = false;
-    rememberDismissed();
     this.instance.classList.remove(OPEN_CLASS);
     this.instance.hidden = true;
     document.body.classList.remove(BODY_LOCK_CLASS);
